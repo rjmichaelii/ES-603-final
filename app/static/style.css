@@ -1,0 +1,405 @@
+:root {
+    /* Charcoal base */
+    --bg: #0b0f1a;
+    --card: #101a33;
+    --card2: #0c152b;
+
+    /* Text */
+    --text: #eef2ff;
+    --muted: #b7bdd9;
+
+    /* Lines & shadows */
+    --line: rgba(255, 255, 255, .12);
+    --shadow: 0 18px 60px rgba(0, 0, 0, .45);
+    --radius: 16px;
+
+    /* Accents */
+    --accent: #f97316;
+    /* orange */
+    --accent2: #a855f7;
+    /* purple */
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+    /* orange + purple glow on charcoal */
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(249, 115, 22, .35), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(168, 85, 247, .28), transparent 55%),
+        var(--bg);
+
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: min(980px, 92vw);
+    margin: 48px auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.badge {
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .04);
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    max-width: 70ch;
+}
+
+/* Layout grid */
+.grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 18px;
+}
+
+@media (max-width: 860px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Result page stacked layout */
+.grid--stack {
+    grid-template-columns: 1fr !important;
+}
+
+/* Cards */
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card .card-h {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(0, 0, 0, .12);
+}
+
+.card .card-b {
+    padding: 18px;
+}
+
+/* Bigger card header on results */
+.card-h--primary {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+/* Form / inputs */
+label {
+    display: block;
+    margin: 14px 0 8px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.help {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 520px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .04);
+    color: var(--text);
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(238, 242, 255, .45);
+}
+
+input:focus,
+select:focus {
+    border-color: rgba(168, 85, 247, .75);
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, .18);
+}
+
+/* Buttons */
+.btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #0b0f1a;
+}
+
+.btn:hover {
+    filter: brightness(1.05);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* KPI boxes (used on index + results) */
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kpi .box {
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+/* Bigger range box padding on results */
+.box--rangebig {
+    padding: 18px;
+}
+
+.kpi .label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+/* Bigger label on results */
+.label--primary {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--text);
+}
+
+.kpi .value {
+    font-size: 28px;
+    font-weight: 900;
+    margin-top: 6px;
+    color: var(--accent);
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 14px;
+    color: rgba(238, 242, 255, .55);
+    font-size: 12px;
+}
+
+a {
+    color: var(--accent2);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ============================
+   Market Range Visual
+   ============================ */
+
+.range-wrap {
+    margin-top: 14px;
+}
+
+.range-bar {
+    height: 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Keep these classes since results.html uses them */
+.range-wrap--big {
+    margin-top: 14px;
+}
+
+.range-bar--big {
+    height: 22px;
+}
+
+.range-90 {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(168, 85, 247, .35), rgba(249, 115, 22, .35));
+}
+
+.range-80 {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(168, 85, 247, .65), rgba(249, 115, 22, .65));
+}
+
+/* Marker */
+.marker {
+    position: absolute;
+    top: -10px;
+    width: 3px;
+    height: 34px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, .18);
+}
+
+.marker-dot {
+    position: absolute;
+    top: -12px;
+    left: -8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid rgba(0, 0, 0, .25);
+}
+
+/* Explicit orange marker classes used in results.html */
+.marker--orange {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 122, 24, .22);
+}
+
+.marker-dot--orange {
+    background: var(--accent);
+}
+
+/* Price label under marker */
+.marker-price {
+    position: absolute;
+    top: 34px;
+    transform: translateX(-50%);
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* Keep class since results.html uses it */
+.marker-price--big {
+    top: 34px;
+    font-size: 15px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Keep class since results.html uses it */
+.range-labels--big {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.range-details {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.range-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.range-title {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.range-val {
+    font-weight: 800;
+    color: var(--text);
+    /* default numbers = white */
+}
+
+.range-val--orange {
+    color: var(--accent);
+    /* estimated value = orange */
+}
+
+/* Emphasize Estimated Market Value row */
+.range-line--primary {
+    padding: 8px 0;
+}
+
+.range-line--primary .range-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.range-line--primary .range-val {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* Make non-primary rows slightly smaller */
+.range-line:not(.range-line--primary) .range-val {
+    font-size: 14px;
+    color: var(--text);
+}

@@ -1,0 +1,112 @@
+<head>
+    <meta charset="utf-8">
+    <title>Used Car Price Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">Neural Network</span>
+            <div>
+                <h1>Used Car Price Predictor</h1>
+                <p class="subtitle">Enter car details below. The model predicts an estimated resale value in USD.</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-h"><b>Car Details</b></div>
+                <div class="card-b">
+                    <form method="POST" action="/predict">
+                        <div class="row">
+                            <div>
+                                <label>Miles Driven</label>
+                                <input name="miles_driven" type="number" step="any" placeholder="e.g., 52000" required>
+                                <div class="help">Converted from kms in training</div>
+                            </div>
+                            <div>
+                                <label>Engine (liters)</label>
+                                <input name="engine_liters" type="number" step="any" placeholder="e.g., 2.0" required>
+                                <div class="help">Converted from cc in training</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div>
+                                <label>Year (Manufacture)</label>
+                                <input name="manufacture" type="number" step="1" placeholder="e.g., 2018" required>
+                            </div>
+                            <div>
+                                <label>Seats</label>
+                                <input name="Seats" type="number" step="1" placeholder="e.g., 5" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div>
+                                <label>Fuel Type</label>
+                                <select name="fuel_type" required>
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="CNG">CNG</option>
+                                    <option value="LPG">LPG</option>
+                                    <option value="Electric">Electric</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Transmission</label>
+                                <select name="transmission" required>
+                                    <option value="Manual">Manual</option>
+                                    <option value="Automatic">Automatic</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div>
+                                <label>Ownership</label>
+                                <select name="ownership" required>
+                                    <option value="1st Owner">1st Owner</option>
+                                    <option value="2nd Owner">2nd Owner</option>
+                                    <option value="3rd Owner">3rd Owner</option>
+                                    <option value="4th Owner">4th Owner</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Car Name (optional)</label>
+                                <input name="car_name" placeholder="e.g., Toyota Camry 2.5 G">
+                            </div>
+                        </div>
+
+                        <button class="btn" type="submit">Predict Price</button>
+                        <div class="footer">Tip: Use values from a real listing for best results.</div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-h"><b>How to Use</b></div>
+                <div class="card-b">
+                    <div class="kpi">
+                        <div class="box">
+                            <div class="label">Output</div>
+                            <div class="small">Predicted resale value in <b>USD</b>.</div>
+                        </div>
+                        <div class="box">
+                            <div class="label">Inputs</div>
+                            <div class="small">Miles driven, engine liters, year, seats, fuel type, transmission,
+                                ownership.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <span class="badge">Prediction</span>
+            <div>
+                <h1>Estimated Value</h1>
+                <p class="subtitle">
+                    For your <strong>{{ car_label }}</strong>, this model estimates the following resale value.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid--stack">
+            <!-- TOP: RESULTS (full width) -->
+            <div class="card">
+                <div class="card-h card-h--primary"><b>Price Estimate</b></div>
+                <div class="card-b">
+
+                    {% if low_80 is not none %}
+                    <div class="kpi">
+                        <div class="box box--rangebig">
+
+                            <div class="label label--primary">Market Range Visual</div>
+
+                            {% set min_v = low_90 %}
+                            {% set max_v = high_90 %}
+                            {% set span = (max_v - min_v) if (max_v - min_v) != 0 else 1 %}
+
+                            {% set left80 = ((low_80 - min_v) / span) * 100 %}
+                            {% set width80 = ((high_80 - low_80) / span) * 100 %}
+                            {% set marker = ((price - min_v) / span) * 100 %}
+
+                            {# Clamp so the bar never renders strangely #}
+                            {% if left80 < 0 %}{% set left80=0 %}{% endif %} {% if left80> 100 %}{% set left80 = 100
+                                %}{% endif %}
+                                {% if width80 < 0 %}{% set width80=0 %}{% endif %} {% if (left80 + width80)> 100 %}{%
+                                    set width80 = 100 - left80 %}{% endif %}
+                                    {% if marker < 0 %}{% set marker=0 %}{% endif %} {% if marker> 100 %}{% set marker =
+                                        100 %}{% endif %}
+
+                                        <div class="range-wrap range-wrap--big">
+                                            <div class="range-bar range-bar--big">
+                                                <!-- full (extended) band -->
+                                                <div class="range-90"></div>
+
+                                                <!-- private party band -->
+                                                <div class="range-80"
+                                                    style="left: {{ left80 }}%; width: {{ width80 }}%;"></div>
+
+                                                <!-- marker -->
+                                                <div class="marker marker--orange" style="left: {{ marker }}%;">
+                                                    <div class="marker-dot marker-dot--orange"></div>
+                                                </div>
+
+                                                <!-- price label under tick -->
+                                                <div class="marker-price marker-price--big"
+                                                    style="left: {{ marker }}%;">
+                                                    ${{ "{:,.0f}".format(price) }}
+                                                </div>
+                                            </div>
+
+                                            <!-- axis labels -->
+                                            <div class="range-labels range-labels--big">
+                                                <div>${{ "{:,.0f}".format(low_90) }}</div>
+                                                <div>${{ "{:,.0f}".format(high_90) }}</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Details under the visual -->
+                                        <div class="range-details">
+                                            <!-- Estimated Market Value (ORANGE) -->
+                                            <div class="range-line range-line--primary">
+                                                <span class="range-title">Estimated Market Value</span>
+                                                <span class="range-val range-val--orange">${{ "{:,.0f}".format(price)
+                                                    }}</span>
+                                            </div>
+
+                                            <!-- Private Party Range (WHITE) -->
+                                            <div class="range-line">
+                                                <span class="range-title">Private Party Range</span>
+                                                <span class="range-val">
+                                                    ${{ "{:,.0f}".format(low_80) }} – ${{ "{:,.0f}".format(high_80) }}
+                                                </span>
+                                            </div>
+
+                                            <!-- Extended Market Range (WHITE) -->
+                                            <div class="range-line">
+                                                <span class="range-title">Extended Market Range</span>
+                                                <span class="range-val">
+                                                    ${{ "{:,.0f}".format(low_90) }} – ${{ "{:,.0f}".format(high_90) }}
+                                                </span>
+                                            </div>
+
+                                            <div class="small">
+                                                <b>Marker</b> = estimated value. Dark band = private party range. Light
+                                                band = extended market range.
+                                            </div>
+                                        </div>
+
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="kpi">
+                        <div class="box">
+                            <div class="label">Estimated Market Value</div>
+                            <div class="value">${{ "{:,.0f}".format(price) }}</div>
+                            <div class="small">Based on recent sales of similar vehicles.</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="footer">
+                        Prices vary based on condition, location, and local demand.
+                        <br>
+                        <a href="/">← Predict another vehicle</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BOTTOM: HOW TO READ THIS (full width, stacked) -->
+            <div class="card">
+                <div class="card-h"><b>How to Read This</b></div>
+                <div class="card-b">
+                    <p class="small">
+                        The estimated market value is the model’s single best price prediction.
+                        The ranges show where prices often fall for similar vehicles under real-world conditions.
+                    </p>
+                    <p class="small">
+                        For best results, ensure mileage and engine size are entered in the correct units.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

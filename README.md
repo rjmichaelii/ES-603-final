@@ -4,7 +4,7 @@
 
 How much might a used car cost given its model, age, mileage, and other specifications? This project trains a neural network on 5,512 used-car records with prices listed in Indian rupees. It estimates prices in U.S. dollars and uses past prediction errors to show a plausible price range alongside each estimate.
 
-The [project notebook](final-project.ipynb) walks through data preparation, model training, and evaluation. Its saved outputs include the training curves, a comparison of predicted and actual prices, and plots of prediction errors.
+The [project notebook](final-project.ipynb) walks through data preparation, model training, and evaluation. Its saved outputs include training curves, a comparison of predicted and actual prices, and plots of prediction errors. The Flask app runs the trained model and displays a price estimate and two ranges for a vehicle entered in the web form.
 
 ## How it works
 
@@ -26,15 +26,31 @@ The average absolute difference between a prediction and the listed price was ab
 
 ## Run the notebook
 
-The rendered notebook on GitHub includes the saved results. To train the model yourself, use Python 3.13 and place your copy of the original dataset at `data/car_price.csv` inside the project directory.
+The rendered notebook on GitHub includes the saved results. To retrain, download the original CSV and place it at `data/car_price.csv` inside the project directory. [Old Car Price Prediction dataset on Kaggle](https://www.kaggle.com/datasets/milanvaddoriya/old-car-price-prediction)
 
 ```bash
 git clone https://github.com/rjmichaelii/es-603-final-project.git
 cd es-603-final-project
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install jupyterlab pandas numpy matplotlib scikit-learn tensorflow joblib
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab
 python -m jupyterlab
 ```
 
-Open `final-project.ipynb`, select the virtual environment's Python kernel, and run the cells from top to bottom. The grid search trains 32 models, so it will take longer than the rest of the notebook. The last cell writes `artifacts/model.keras`, `artifacts/preprocess.joblib`, and `artifacts/meta.joblib`. The CSV and Flask app are available in the original course project. This GitHub repository contains the notebook and its saved results.
+Open `final-project.ipynb`, select the virtual environment's Python kernel, and run the cells from top to bottom. The grid search trains 32 models. The last cell exports the trained model, fitted preprocessor, and range offsets to `artifacts/`.
+
+## Run the web app
+
+The repository includes the trained files in `artifacts/`, so you can try the web app without downloading the dataset or retraining. Once you have installed `requirements.txt` in the Python environment above, start Flask from the project directory.
+
+```bash
+python wsgi.py
+```
+
+Open `http://127.0.0.1:5000` and submit vehicle details to see the predicted price and ranges. The pinned dependencies come from the original macOS development environment.
+
+## Presentation
+
+- The slides cover the dataset, neural network, Flask workflow, and original AWS EC2 deployment. [Download the slides](RJMichael-Final-Project-Slides.pptx)
+- The recorded presentation is available as a download in GitHub Releases. [Download the presentation video](https://github.com/rjmichaelii/es-603-final-project/releases/tag/course-presentation)

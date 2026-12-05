@@ -52,5 +52,5 @@ Open `http://127.0.0.1:5000` and submit vehicle details to see the predicted pri
 
 ## Presentation
 
-- The slides cover the dataset, neural network, Flask workflow, and original AWS EC2 deployment. [Download the slides](RJMichael-Final-Project-Slides.pptx)
-- The recorded presentation is available as a download in GitHub Releases. [Download the presentation video](https://github.com/rjmichaelii/es-603-final-project/releases/tag/course-presentation)
+- The recorded presentation covers the model, Flask app, and original AWS EC2 deployment. [Watch on YouTube](https://www.youtube.com/watch?v=tWgmUVKMFhE)
+- The slides are in the **Presentation Materials** section of the portfolio project page. Open the page while the local portfolio server is running. [Open the slides in the local portfolio preview](http://127.0.0.1:5500/used-car-price-predictor.html#materials)
